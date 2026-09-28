@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zeenah · زينة — Islamic seasonal decorations for any website</title>
+<meta name="description" content="Two small files that decorate any website for Ramadan, the Eids, the ten days of Dhul Hijjah, the Hijri new year, Fridays and more — only on those days, and light on the hardware.">
+<meta name="theme-color" content="#F6F4EE">
+<script>(function(){var t;try{t=localStorage.getItem('zeenah-demo-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 96'%3E%3Cpath fill='%23C9962E' d='M20 7L28 16H12Z M9 16h22v4H9z M9 67h22v4H9z M12 71h16l-8 11z'/%3E%3Cpath fill='%230E7C72' d='M10 20h20l5 11v25l-5 11H10L5 56V31z'/%3E%3Cellipse cx='20' cy='45' rx='8' ry='15' fill='%23FFE9A8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo/demo.css">
+<script src="zeenah.js" data-auto="false"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="./">
+      <svg width="22" height="44" viewBox="0 0 40 96" aria-hidden="true"><path class="brand__metal" d="M20 7L28 16H12Z M9 16h22v4H9z M9 67h22v4H9z M12 71h16l-8 11z"/><circle class="brand__metal" cx="20" cy="87" r="2.4"/><path class="brand__glass" d="M10 20h20l5 11v25l-5 11H10L5 56V31z"/><ellipse cx="20" cy="45" rx="8" ry="15" fill="#FFE9A8"/></svg>
+      <span><b>Zeenah</b> <span class="brand__ar" lang="ar">زينة</span></span>
+    </a>
+    <nav class="top__nav" aria-label="Page">
+      <a href="#occasions" class="hide-sm">Occasions</a>
+      <a href="#configure" class="hide-sm">Configure</a>
+      <a href="#install" class="hide-sm">Install</a>
+      <a href="https://github.com/HusseinBenz/zeenah">GitHub</a>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">
+        <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero__text">
+      <p class="eyebrow">Islamic seasonal decorations · زينة المواسم</p>
+      <h1>Decorate your site for the blessed days, <em>and only on them</em>.</h1>
+      <p class="lede">Two small files. Add them to any website and it gets lanterns in Ramadan, bunting on Eid, a quiet border for the ten days of Dhul Ḥijjah, a crescent for the new Hijri year, and a greeting on Fridays if you want it. On every other day the script does nothing at all.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#occasions">Preview the occasions</a>
+        <a class="btn btn--line" href="#install">Add it to a site</a>
+      </div>
+    </div>
+
+    <aside class="today card" aria-live="polite">
+      <p class="today__label">Today</p>
+      <p class="today__hijri" id="todayHijri">…</p>
+      <p class="today__greg" id="todayGreg"></p>
+      <div class="today__status" id="todayStatus"></div>
+      <div class="today__preview" id="previewNote" hidden>
+        <span>Previewing <b id="previewName"></b></span>
+        <button type="button" class="link-btn" id="stopPreview">Stop preview</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap section" id="occasions">
+    <div class="section__head">
+      <h2>The occasions</h2>
+      <p>Click one to preview it on this page. Each card shows the next time it will appear by itself, with the Umm al-Qura calendar and your settings below.</p>
+    </div>
+    <div class="occ-grid" id="occGrid"></div>
+  </section>
+
+  <section class="wrap section" id="configure">
+    <div class="section__head">
+      <h2>Configure</h2>
+      <p>Pick what the script is allowed to do. The snippet updates as you go, and <b>Preview</b> applies it to this page.</p>
+    </div>
+
+    <div class="config">
+      <form class="card config__form" id="cfgForm" autocomplete="off">
+        <fieldset>
+          <legend>Occasions</legend>
+          <div class="checks" id="occChecks"></div>
+          <p class="hint">The optional ones are off by default, since communities differ on marking them. Turn on what fits your site.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Date</legend>
+          <div class="fields">
+            <label>Calendar
+              <select name="calendar">
+                <option value="islamic-umalqura">Umm al-Qura</option>
+                <option value="islamic-civil">Tabular (civil)</option>
+              </select>
+            </label>
+            <label>Hijri offset
+              <select name="offset">
+                <option value="-2">−2 days</option><option value="-1">−1 day</option><option value="0" selected>None</option><option value="1">+1 day</option><option value="2">+2 days</option>
+              </select>
+            </label>
+            <label>Day starts at sunset
+              <select name="eveningStart">
+                <option value="0">No (midnight)</option><option value="18">From 18:00</option><option value="19">From 19:00</option><option value="20">From 20:00</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Greeting</legend>
+          <div class="fields">
+            <label>Banner
+              <select name="banner"><option value="bottom">Bottom</option><option value="top">Top</option><option value="false">None</option></select>
+            </label>
+            <label>Language
+              <select name="lang"><option value="auto">From the page</option><option value="en">English</option><option value="ar">العربية</option><option value="both">Both</option></select>
+            </label>
+            <label>Hide after
+              <select name="bannerAutoHide"><option value="0">Never</option><option value="8">8 s</option><option value="12" selected>12 s</option><option value="30">30 s</option></select>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" name="bannerOnce" checked> Show once per occasion to each visitor</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Look &amp; motion</legend>
+          <div class="fields">
+            <label>Position
+              <select name="mode"><option value="absolute">Top of page (scrolls away)</option><option value="fixed">Fixed on screen</option></select>
+            </label>
+            <label>Density
+              <select name="density"><option value="low">Low</option><option value="normal" selected>Normal</option><option value="high">High</option></select>
+            </label>
+            <label>Size
+              <select name="scale"><option value="0.75">Small</option><option value="1" selected>Normal</option><option value="1.25">Large</option></select>
+            </label>
+            <label>Offset from top
+              <select name="top"><option value="0">0 px</option><option value="56">56 px</option><option value="64">64 px</option><option value="80">80 px</option></select>
+            </label>
+            <label>Freeze after
+              <select name="pauseAfter"><option value="0">Never</option><option value="30">30 s</option><option value="60">1 min</option><option value="300">5 min</option></select>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" name="animate" checked> Animate (always off for visitors who ask for reduced motion)</label>
+        </fieldset>
+
+        <div class="config__actions">
+          <label>Preview
+            <select id="previewSel"></select>
+          </label>
+          <button type="button" class="btn btn--primary" id="previewBtn">Preview</button>
+          <button type="button" class="btn btn--line" id="resetBtn">Reset</button>
+        </div>
+      </form>
+
+      <div class="config__out">
+        <div class="code card">
+          <div class="code__bar"><span>Paste before <code>&lt;/body&gt;</code></span><button type="button" class="link-btn" id="copyBtn">Copy</button></div>
+          <pre><code id="snippet"></code></pre>
+        </div>
+        <p class="hint">Only settings that differ from the defaults are written out. With no settings at all, the single <code>&lt;script&gt;</code> tag is enough.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="light">
+    <div class="section__head">
+      <h2>Light on the hardware</h2>
+      <p>Decorations shouldn't cost a visitor's battery.</p>
+    </div>
+    <div class="facts">
+      <div class="fact card"><b>~10 KB</b><span>JS and CSS together, minified and gzipped. No dependencies, no images, no fonts.</span></div>
+      <div class="fact card"><b>0</b><span>nodes, timers or styles added on an ordinary day. The CSS is only fetched when an occasion starts.</span></div>
+      <div class="fact card"><b>CSS only</b><span>Every animation moves <code>transform</code> or <code>opacity</code>, so it runs on the GPU. No canvas, no <code>requestAnimationFrame</code> loop.</span></div>
+      <div class="fact card"><b>Still</b><span>Motion switches off for visitors who ask for reduced motion, can freeze after a set time, and Eid's falling stars fall once and are removed.</span></div>
+      <div class="fact card"><b>One drawing</b><span>Lanterns and stars are <code>&lt;use&gt;</code> copies of one SVG sprite. Phones get fewer of them.</span></div>
+      <div class="fact card"><b>Hands off</b><span><code>pointer-events: none</code> everywhere except the greeting's close button. Nothing blocks a click; nothing prints.</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="install">
+    <div class="section__head">
+      <h2>Add it to a site</h2>
+      <p>Pick whichever suits your site. Keep <code>zeenah.css</code> next to <code>zeenah.js</code> and the script loads it by itself.</p>
+    </div>
+    <div class="install">
+      <div class="card code">
+        <div class="code__bar"><span>1 · One tag, with the defaults</span></div>
+        <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/HusseinBenz/zeenah@1/zeenah.min.js" defer&gt;&lt;/script&gt;</code></pre>
+      </div>
+      <div class="card code">
+        <div class="code__bar"><span>2 · Settings as attributes</span></div>
+        <pre><code>&lt;script src="zeenah.min.js" defer
+  data-enable="friday,whiteDays"
+  data-disable="ashura"
+  data-offset="-1"
+  data-lang="ar"&gt;&lt;/script&gt;</code></pre>
+      </div>
+      <div class="card code">
+        <div class="code__bar"><span>3 · A config object, and the API</span></div>
+        <pre><code>&lt;script&gt;
+  window.ZeenahConfig = {
+    occasions: {
+      friday: true,
+      eidFitr: { greeting: { en: 'Eid Mubarak from all of us!' } }
+    },
+    custom: [{ id: 'anniversary', gregorian: { month: 11, from: 3 }, theme: 'eid',
+               greeting: { en: 'Our 10th birthday', ar: 'عيدنا العاشر' } }]
+  };
+&lt;/script&gt;
+&lt;script src="zeenah.min.js" defer&gt;&lt;/script&gt;
+
+Zeenah.show('ramadan');  Zeenah.hide();  Zeenah.upcoming(5);</code></pre>
+      </div>
+    </div>
+    <p class="hint">Admins can test any day by adding <code>?zeenah=eidAdha</code> or <code>?zeenah-date=2027-03-09</code> to a page's address. The full option list is in the <a href="https://github.com/HusseinBenz/zeenah#options">README</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Zeenah is free and open source (MIT). Made by <a href="https://husseinbenz.github.io/">Hussein Benz</a>.</p>
+  <p class="foot__ar" lang="ar" dir="rtl">اللهم بلّغنا رمضان</p>
+</footer>
+
+<script src="demo/demo.js"></script>
+</body>
+</html>

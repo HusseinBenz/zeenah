@@ -1,0 +1,17 @@
+{
+  "name": "zeenah",
+  "version": "1.0.0",
+  "description": "Islamic seasonal decorations for any website: Ramadan lanterns, Eid bunting, Dhul Hijjah, Hijri new year, Fridays. Only on those days, and light on the hardware.",
+  "main": "zeenah.js",
+  "style": "zeenah.css",
+  "files": ["zeenah.js", "zeenah.css", "zeenah.min.js", "zeenah.min.css"],
+  "scripts": {
+    "build": "esbuild zeenah.js --minify --charset=utf8 --legal-comments=inline --outfile=zeenah.min.js && esbuild zeenah.css --minify --legal-comments=inline --outfile=zeenah.min.css"
+  },
+  "keywords": ["islamic", "ramadan", "eid", "hijri", "decoration", "seasonal", "lanterns", "css"],
+  "author": "Hussein Benz",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/HusseinBenz/zeenah.git" },
+  "homepage": "https://husseinbenz.github.io/zeenah/",
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
