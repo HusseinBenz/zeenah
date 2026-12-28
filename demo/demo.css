@@ -1,7 +1,7 @@
 /* Demo page only — not needed on your site. */
 :root {
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-ui: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-ar: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
   --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
   --r: 18px;
@@ -41,7 +41,7 @@ a { color: var(--primary); text-underline-offset: 3px; }
 a:hover { color: var(--primary-hover); }
 code { font-family: var(--font-mono); font-size: .88em; }
 :not(pre) > code { background: var(--sunk); padding: .1em .4em; border-radius: 6px; }
-h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.01em; line-height: 1.08; margin: 0; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; line-height: 1.08; margin: 0; }
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
@@ -76,7 +76,7 @@ p { margin: 0; }
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: end; padding-block: 150px 40px; }
 .eyebrow { color: var(--gold); font-weight: 600; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 16px; }
-.hero h1 { font-size: clamp(40px, 6vw, 68px); }
+.hero h1 { font-size: clamp(34px, 4.8vw, 54px); }
 .hero h1 em { color: var(--primary); }
 .lede { color: var(--text-2); font-size: 18px; margin-top: 20px; max-width: 60ch; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -147,7 +147,7 @@ select {
 /* Facts */
 .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
 .fact { padding: 20px; display: flex; flex-direction: column; gap: 6px; }
-.fact b { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.1; color: var(--primary); }
+.fact b { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.025em; font-size: 32px; line-height: 1.1; color: var(--primary); }
 .fact span { color: var(--text-2); font-size: 14.5px; }
 
 .install { display: grid; gap: 14px; }
